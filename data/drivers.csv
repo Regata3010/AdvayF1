@@ -1,0 +1,40 @@
+driver_ref,code,first_name,last_name,nationality,dob,team_ref
+bottas,BOT,Valtteri,Bottas,Finnish,1989-08-28,sauber
+hamilton,HAM,Lewis,Hamilton,British,1985-01-07,ferrari
+max_verstappen,VER,Max,Verstappen,Dutch,1997-09-30,red_bull
+vettel,VET,Sebastian,Vettel,German,1987-07-03,aston_martin
+leclerc,LEC,Charles,Leclerc,Monegasque,1997-10-16,ferrari
+kevin_magnussen,MAG,Kevin,Magnussen,Danish,1992-10-05,haas
+hulkenberg,HUL,Nico,Hülkenberg,German,1987-08-19,sauber
+raikkonen,RAI,Kimi,Räikkönen,Finnish,1979-10-17,alfa
+stroll,STR,Lance,Stroll,Canadian,1998-10-29,aston_martin
+kvyat,KVY,Daniil,Kvyat,Russian,1994-04-26,alphatauri
+gasly,GAS,Pierre,Gasly,French,1996-02-07,alpine
+norris,NOR,Lando,Norris,British,1999-11-13,mclaren
+perez,PER,Sergio,Pérez,Mexican,1990-01-26,red_bull
+albon,ALB,Alexander,Albon,Thai,1996-03-23,williams
+giovinazzi,GIO,Antonio,Giovinazzi,Italian,1993-12-14,alfa
+russell,RUS,George,Russell,British,1998-02-15,mercedes
+kubica,KUB,Robert,Kubica,Polish,1984-12-07,alfa
+grosjean,GRO,Romain,Grosjean,French,1986-04-17,haas
+ricciardo,RIC,Daniel,Ricciardo,Australian,1989-07-01,rb
+sainz,SAI,Carlos,Sainz,Spanish,1994-09-01,williams
+ocon,OCO,Esteban,Ocon,French,1996-09-17,haas
+latifi,LAT,Nicholas,Latifi,Canadian,1995-06-29,williams
+aitken,AIT,Jack,Aitken,British,1995-09-23,williams
+pietro_fittipaldi,FIT,Pietro,Fittipaldi,Brazilian,1996-06-25,haas
+tsunoda,TSU,Yuki,Tsunoda,Japanese,2000-05-11,red_bull
+mick_schumacher,MSC,Mick,Schumacher,German,1999-03-22,haas
+alonso,ALO,Fernando,Alonso,Spanish,1981-07-29,aston_martin
+mazepin,MAZ,Nikita,Mazepin,Russian,1999-03-02,haas
+zhou,ZHO,Guanyu,Zhou,Chinese,1999-05-30,sauber
+de_vries,DEV,Nyck,de Vries,Dutch,1995-02-06,alphatauri
+sargeant,SAR,Logan,Sargeant,American,2000-12-31,williams
+piastri,PIA,Oscar,Piastri,Australian,2001-04-06,mclaren
+lawson,LAW,Liam,Lawson,New Zealander,2002-02-11,rb
+bearman,BEA,Oliver,Bearman,British,2005-05-08,haas
+colapinto,COL,Franco,Colapinto,Argentine,2003-05-27,alpine
+doohan,DOO,Jack,Doohan,Australian,2003-01-20,alpine
+antonelli,ANT,Andrea Kimi,Antonelli,Italian,2006-08-25,mercedes
+bortoleto,BOR,Gabriel,Bortoleto,Brazilian,2004-10-14,sauber
+hadjar,HAD,Isack,Hadjar,French,2004-09-28,rb

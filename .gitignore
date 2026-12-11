@@ -1,0 +1,9 @@
+# Python cache files
+__pycache__/
+*.pyc
+
+# CSV reports created by the program when you export standings
+exports/
+
+# Mac system files
+.DS_Store
