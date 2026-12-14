@@ -24,6 +24,8 @@ Comes with real F1 data from 2019–2025 (3,038 race results).
 | 5 | `6`, type `2024` | How accurate the predictor is |
 | 6 | `0` to go back, then `0` | Exit |
 
+> **Setting up on another laptop?** Follow [`SETUP_NEW_LAPTOP.md`](SETUP_NEW_LAPTOP.md) step by step.
+>
 > First time on a new computer? The program sets itself up: it creates the
 > database and offers to load the real F1 data after you log in.
 > The only one-time step is creating the MySQL user (see step 3 below).
@@ -81,6 +83,7 @@ points and championships) for people who have never watched it.
 
 | File | Purpose |
 |---|---|
+| `SETUP_NEW_LAPTOP.md` | Step-by-step guide to set up the demo on another laptop |
 | `Start Demo.command` | Mac: double-click to start the program |
 | `Start Demo (Windows).bat` | Windows: double-click to start the program |
 | `main.py` | Starts the program, main menu |
