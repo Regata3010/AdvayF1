@@ -68,19 +68,19 @@ Instead of one giant file, the program is split into **modules**, one per topic.
 This is called *modular programming*.
 
 ```
-main.py          ← starting point: login, then main menu
- ├── auth.py     ← login and user accounts
- ├── teams.py    ← teams CRUD
- ├── drivers.py  ← drivers CRUD
- ├── races.py    ← circuits and races CRUD
- ├── results.py  ← race results CRUD
- ├── reports.py  ← standings, comparisons, predictor
- ├── import_data.py ← loads real data from CSV files
- └── intro.py    ← "What is Formula 1?" beginner's guide
+main.py          <- starting point: login, then main menu
+ |-- auth.py     <- login and user accounts
+ |-- teams.py    <- teams CRUD
+ |-- drivers.py  <- drivers CRUD
+ |-- races.py    <- circuits and races CRUD
+ |-- results.py  <- race results CRUD
+ |-- reports.py  <- standings, comparisons, predictor
+ |-- import_data.py <- loads real data from CSV files
+ `-- intro.py    <- "What is Formula 1?" beginner's guide
 
-db.py            ← the ONLY file that connects to MySQL
-utils.py         ← input checking and table printing, used by everyone
-config.py        ← settings (MySQL login, points system)
+db.py            <- the ONLY file that connects to MySQL
+utils.py         <- input checking and table printing, used by everyone
+config.py        <- settings (MySQL login, points system)
 ```
 
 **Why this design?**
@@ -112,11 +112,11 @@ Once you understand one module, you understand them all.
 ### How they connect (relationships)
 
 ```
-teams ──< drivers          one team has many drivers
-circuits ──< races         one circuit hosts many races
-races ──< results >── drivers
-            │
-            └──── teams
+teams --< drivers          one team has many drivers
+circuits --< races         one circuit hosts many races
+races --< results >-- drivers
+            |
+            `---- teams
 ```
 A **result** is the centre of everything: it links *one driver*, *one team* and *one race*.
 
@@ -253,9 +253,9 @@ For a small local app, the speed difference doesn't matter.
 ### `import_data.py`
 - Reads five CSV files with `csv.DictReader`, which gives each row as a dictionary like
   `{"name": "Red Bull", ...}`.
-- Imports in a strict order: **teams → drivers → circuits → races → results**, because each
+- Imports in a strict order: **teams -> drivers -> circuits -> races -> results**, because each
   table depends on the ones before it (a result needs the race, driver and team to exist first).
-- After each step, it builds a **lookup dictionary** (e.g. `"red_bull" → 3`) so the next
+- After each step, it builds a **lookup dictionary** (e.g. `"red_bull" -> 3`) so the next
   step can turn CSV references into MySQL IDs.
 - Uses **`INSERT IGNORE`**: rows that already exist are skipped, so importing twice never
   creates duplicates (tested: the second import added 0 rows).
@@ -374,20 +374,20 @@ each time.
 
 | Test | Result |
 |---|---|
-| First run creates database, tables and admin account | ✅ |
-| Import of 3,038 real results | ✅ |
-| Importing a second time adds 0 duplicates | ✅ |
-| Add / search / update / delete: teams, drivers, circuits, races, results, users | ✅ |
-| Invalid driver code (`ab1`) rejected | ✅ |
-| Impossible date (`2008-13-01`) rejected | ✅ |
-| Two drivers in the same finishing position rejected | ✅ |
-| Deleting a team that has results is blocked | ✅ |
-| Points recalculated after changing a result (P1 → P2 gives 25 → 18) | ✅ |
-| 2021 standings match real Grand Prix totals | ✅ |
-| Predictor works for past races (with accuracy) and future races (no results yet) | ✅ |
-| Viewer account blocked from admin options | ✅ |
-| 3 wrong logins close the program | ✅ |
-| Standings exported to CSV file | ✅ |
+| First run creates database, tables and admin account | Pass |
+| Import of 3,038 real results | Pass |
+| Importing a second time adds 0 duplicates | Pass |
+| Add / search / update / delete: teams, drivers, circuits, races, results, users | Pass |
+| Invalid driver code (`ab1`) rejected | Pass |
+| Impossible date (`2008-13-01`) rejected | Pass |
+| Two drivers in the same finishing position rejected | Pass |
+| Deleting a team that has results is blocked | Pass |
+| Points recalculated after changing a result (P1 -> P2 gives 25 -> 18) | Pass |
+| 2021 standings match real Grand Prix totals | Pass |
+| Predictor works for past races (with accuracy) and future races (no results yet) | Pass |
+| Viewer account blocked from admin options | Pass |
+| 3 wrong logins close the program | Pass |
+| Standings exported to CSV file | Pass |
 
 ---
 
@@ -436,7 +436,7 @@ This also solves the "two Pythons" problem above automatically.
 | Runs on one computer only (local MySQL) | Matches the CBSE scope; cloud hosting is beyond the syllabus |
 | Passwords stored as plain text | Keeps login code simple and explainable; hashing is listed as future scope |
 | Sprint race points not included | The data source used gives Grand Prix results only; standings say so on screen |
-| Editing a result recalculates points from position only | Keeps points automatic and consistent; the rare bonus point (fastest lap, 2019–2024) is lost on edited results |
+| Editing a result recalculates points from position only | Keeps points automatic and consistent; the rare bonus point (fastest lap, 2019-2024) is lost on edited results |
 | Predictor only uses recent finishes | Keeps it simple enough to explain fully; still gets 75% right |
 | No option to delete a circuit | Circuits are permanent reference data and are protected by races that use them |
 | Console interface only | A deliberate choice (section 2) |
@@ -454,7 +454,7 @@ it needs all the CRUD operations plus interesting reports.
 
 **Q: What is a primary key? A foreign key?**
 A primary key uniquely identifies each row (e.g. `driver_id`). A foreign key is a column that
-refers to the primary key of another table (e.g. `drivers.team_id` → `teams.team_id`), which
+refers to the primary key of another table (e.g. `drivers.team_id` -> `teams.team_id`), which
 links the tables together and stops invalid links.
 
 **Q: What is the difference between `CASCADE` and `SET NULL`?**
