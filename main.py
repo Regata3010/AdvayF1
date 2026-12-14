@@ -15,6 +15,7 @@ import races
 import results
 import reports
 import import_data
+import intro
 from utils import heading, line, pause
 
 
@@ -39,6 +40,7 @@ def main_menu(username, role):
         print("5. Standings, Reports & Predictor")
         print("6. User Accounts")
         print("7. Import real F1 data (admin)")
+        print("8. What is Formula 1? (beginner's guide)")
         print("0. Logout and exit")
         choice = input("Choice: ").strip()
 
@@ -60,6 +62,9 @@ def main_menu(username, role):
             else:
                 print("  Only an admin can do this.")
             pause()
+        elif choice == "8":
+            intro.show()
+            pause()
         elif choice == "0":
             print("\n  Goodbye! Lights out and away we go... next time.\n")
             return
@@ -74,6 +79,13 @@ def main():
     if user is None:
         print("\n  Too many failed attempts. Program closed.")
         return
+
+    # On a new computer the database starts empty: offer to load the real data
+    if user[1] == "admin" and db.fetch_one("SELECT COUNT(*) FROM results")[0] == 0:
+        print("\n  The database is empty.")
+        import_data.import_all()
+        pause()
+
     main_menu(user[0], user[1])
 
 

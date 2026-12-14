@@ -7,7 +7,30 @@ Comes with real F1 data from 2019–2025 (3,038 race results).
 
 ---
 
-## How to run
+## ▶️ Quick demo (no typing commands)
+
+1. Make sure **MySQL** is running.
+2. Open the project folder and **double-click `Start Demo.command`**
+   (on Windows: double-click `Start Demo (Windows).bat`).
+3. Log in: username **`admin`**, password **`admin123`**.
+4. Follow this order when presenting:
+
+| Step | Press | What it shows |
+|---|---|---|
+| 1 | `8` | **What is Formula 1?** A 6-page beginner's guide (press Enter to turn pages) |
+| 2 | `5` then `1`, type `2021`, then `n` | The famous 2021 championship: Verstappen vs Hamilton |
+| 3 | `3`, type `2021`, `verstappen`, `hamilton` | Head-to-head between the two rivals |
+| 4 | `5`, type `2025`, `24` | Predicting the last race of 2025 |
+| 5 | `6`, type `2024` | How accurate the predictor is |
+| 6 | `0` to go back, then `0` | Exit |
+
+> First time on a new computer? The program sets itself up: it creates the
+> database and offers to load the real F1 data after you log in.
+> The only one-time step is creating the MySQL user (see step 3 below).
+
+---
+
+## How to run (with commands)
 
 1. Make sure the **MySQL server** is running.
 2. Install the connector (one time):
@@ -27,7 +50,8 @@ Comes with real F1 data from 2019–2025 (3,038 race results).
    python main.py
    ```
 5. Log in with **username `admin` / password `admin123`** (created automatically on first run).
-6. Choose **7. Import real F1 data** to load the 2019–2025 seasons.
+6. If the database is empty, the program offers to load the real 2019–2025 data
+   right after login (or choose **7. Import real F1 data** at any time).
 
 The database `f1_manager` and all its tables are created automatically on the first run.
 
@@ -46,6 +70,9 @@ The database `f1_manager` and all its tables are created automatically on the fi
 **Reports:** Drivers' & Constructors' standings (exportable to CSV) · Head-to-head comparison ·
 Driver career profile · Race predictor · Predictor accuracy test.
 
+**Beginner's guide:** menu option **8** explains F1 (teams, drivers, race weekends,
+points and championships) for people who have never watched it.
+
 **Roles:** `admin` can change data. `viewer` can only view data and reports.
 
 ---
@@ -54,7 +81,10 @@ Driver career profile · Race predictor · Predictor accuracy test.
 
 | File | Purpose |
 |---|---|
+| `Start Demo.command` | Mac: double-click to start the program |
+| `Start Demo (Windows).bat` | Windows: double-click to start the program |
 | `main.py` | Starts the program, main menu |
+| `intro.py` | "What is Formula 1?" beginner's guide |
 | `config.py` | MySQL login settings and points system |
 | `db.py` | Creates database/tables, query helper functions |
 | `utils.py` | Input validation and table printing |

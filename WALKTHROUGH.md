@@ -75,7 +75,8 @@ main.py          ← starting point: login, then main menu
  ├── races.py    ← circuits and races CRUD
  ├── results.py  ← race results CRUD
  ├── reports.py  ← standings, comparisons, predictor
- └── import_data.py ← loads real data from CSV files
+ ├── import_data.py ← loads real data from CSV files
+ └── intro.py    ← "What is Formula 1?" beginner's guide
 
 db.py            ← the ONLY file that connects to MySQL
 utils.py         ← input checking and table printing, used by everyone
@@ -262,8 +263,20 @@ For a small local app, the speed difference doesn't matter.
 - **Which drivers are "current"?** Only drivers who took part in the most recent race keep a team.
   Retired drivers (like Vettel) are imported with no team, so the "current drivers" list is accurate.
 
+### `intro.py`: the beginner's guide
+- Explains F1 in 6 short pages: what F1 is, teams and drivers, a race weekend, the
+  points system, the two championships, and the words used in the app (grid, podium, DNF...).
+- **Why add it?** The audience (teachers, examiners) may know nothing about F1. Without
+  the basics, screens like "Constructors' Championship" or "Status: +1 Lap" mean nothing.
+- **Why one page at a time?** It is easy to present: press Enter, explain, press Enter.
+  Typing `q` goes back to the menu at any point.
+- The pages are stored in a **list of tuples** `(title, text)` and shown with a loop,
+  so adding or changing a page means editing the list, not the code.
+
 ### `main.py`
 - Calls `setup_database()`, then `login()`, then shows the main menu.
+- **If the database is empty** after an admin logs in, it offers to import the real data
+  straight away, so a fresh computer is ready for a demo with no extra steps.
 - The main menu shows a live count of records in each table.
 - Catches `KeyboardInterrupt` so pressing Ctrl+C exits politely instead of showing an error.
 
@@ -402,6 +415,17 @@ python3 -m pip install mysql-connector-python
 ```
 Using `python3 -m pip` (rather than plain `pip`) guarantees the package goes into the same
 Python that `python3` runs.
+
+### Making the demo easy: double-click launchers
+The person presenting should not have to type terminal commands, so two launcher files
+were added:
+- **`Start Demo.command`** (Mac): a small shell script. It moves into the project folder,
+  looks for a Python that already has `mysql-connector-python` (trying the usual places,
+  including Anaconda), installs the connector once if none has it, then runs `main.py`.
+  At the end it waits for Enter so the window doesn't vanish before you can read it.
+- **`Start Demo (Windows).bat`**: the same idea for Windows school computers.
+
+This also solves the "two Pythons" problem above automatically.
 
 ---
 
